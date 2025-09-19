@@ -1,0 +1,11 @@
+<!-- This is the content that gets fetched and injected into the modal -->
+<div class="details-poster">
+    <img src="{{ movie.poster }}" alt="{{ movie.title }} Poster">
+</div>
+<div class="details-info">
+    <h1>{{ movie.title }}</h1>
+    <p class="plot-summary">{{ movie.plot }}</p>
+    <a href="https://www.youtube.com/results?search_query={{ movie.title|urlencode }} trailer" class="trailer-button" target="_blank">
+        Watch Trailer
+    </a>
+</div>

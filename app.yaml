@@ -1,0 +1,15 @@
+# app.yaml (Corrected Version)
+
+runtime: python39
+entrypoint: gunicorn -b :$PORT app:app
+
+instance_class: F1
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 1
+  target_cpu_utilization: 0.65
+
+# --- THIS IS THE NEW, CORRECT SECTION ---
+env_variables:
+  OMDB_API_KEY: "f7258ec3"

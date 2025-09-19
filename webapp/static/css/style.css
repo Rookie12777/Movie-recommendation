@@ -1,0 +1,437 @@
+/* File: God_Level_Movie_Recommender/webapp/static/css/style.css (CORRECTED & RESPONSIVE) */
+
+/* --- Vanta.js & Parallax Background Styling --- */
+#vanta-bg {
+    position: absolute; 
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    /* CRITICAL: This places the background BEHIND everything else. */
+    z-index: -1; 
+}
+
+body {
+    font-family: 'Orbitron', sans-serif;
+    background-color: #000; /* Set a solid black fallback color */
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    /* --- Properties for Parallax --- */
+    perspective: 1px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform-style: preserve-d;
+}
+
+/* --- Content Styling --- */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px; 
+    margin: 0 auto;
+    position: relative;
+    /* CRITICAL: This places the content ON TOP of the background. */
+    z-index: 1;
+    transform: translateZ(0);
+}
+
+header h1 {
+    font-size: 2.8em;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+}
+
+header p {
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+.glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px; /* Slightly reduced padding */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    margin-top: 30px;
+}
+
+/* --- RESPONSIVE INPUT FORM --- */
+#recommendation-form {
+    display: flex;
+    flex-wrap: wrap; /* Allow items to wrap on smaller screens */
+    justify-content: center;
+    gap: 15px;
+}
+
+input[list] {
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #00ffff;
+    font-size: 1em;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    /* Make input field flexible */
+    flex-grow: 1; 
+    min-width: 300px; /* Minimum width before it wraps */
+}
+
+button {
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: 1px solid #00ffff;
+    font-size: 1em;
+    background: #00ffff;
+    color: #111;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px #00ffff;
+}
+
+.results-container {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px; /* Increased gap slightly for the 3D effect */
+    width: 100%;
+
+    /* --- NEW: Creates the 3D space for the hover effect --- */
+    perspective: 1000px;
+}
+
+.loading-text {
+    color: #00ffff;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.error {
+    color: #ff4d4d;
+    background: rgba(255, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #ff4d4d;
+}
+
+.movie-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    width: 200px; /* Fixed width for each card */
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    padding: 10px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Find and REPLACE this rule in style.css */
+.movie-card:hover {
+    /* --- NEW: 3D Tilt and Glow Effect --- */
+    transform: translateY(-10px) scale(1.05) rotateX(10deg) rotateY(5deg);
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+    box-shadow: 0 15px 30px rgba(0, 255, 255, 0.4);
+}
+
+.movie-card img {
+    width: 100%;
+    border-radius: 10px;
+    height: 270px;
+    object-fit: cover;
+}
+
+.movie-card h3 {
+    font-size: 0.9em;
+    margin-top: 10px;
+    height: 40px;
+    overflow: hidden;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ADD THIS TO THE END of style.css */
+
+/* --- Details Page Specific Styling --- */
+.details-container {
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping on very small screens */
+    gap: 40px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 40px;
+}
+
+.details-poster {
+    flex: 1 1 300px; /* Flex properties for a responsive column */
+}
+
+.details-poster img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.details-info {
+    flex: 2 1 400px; /* The info column will be twice as wide */
+}
+
+.details-info h1 {
+    font-size: 2.5em;
+    margin-top: 0;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.plot-summary {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.trailer-button {
+    display: inline-block;
+    background: #00ffff;
+    color: #111;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.trailer-button:hover {
+    background: #fff;
+    box-shadow: 0 0 20px #00ffff;
+    transform: scale(1.05);
+}
+
+/* Find and REPLACE this rule at the end of style.css */
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: #00ffff;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: all 0.3s ease; /* Transition all properties */
+
+    /* --- NEW PROPERTIES FOR THE BUTTON --- */
+    background: none; /* Remove default button background */
+    border: none;     /* Remove default button border */
+    font-family: 'Orbitron', sans-serif; /* Ensure font is consistent */
+    cursor: pointer;  /* Show a pointer on hover */
+    padding: 0;       /* Remove default button padding */
+}
+
+.back-link:hover {
+    color: #fff;
+    transform: translateX(-5px); /* Add a slight move effect on hover */
+}
+
+/* ADD THIS TO THE VERY END of style.css */
+
+/* --- Custom Page Transition Animation --- */
+
+/* 1. Define the animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) translateZ(0); /* Start transparent and lower */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) translateZ(0); /* End fully visible and in position */
+  }
+}
+
+/* 2. Apply the animation to our container */
+.fade-in-container {
+  /* Attach the animation and set its duration */
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* ADD THIS TO THE VERY END of style.css */
+
+/* --- Cinematic Modal Overlay Styling --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Dark, semi-transparent backdrop */
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Ensure it's on top of everything */
+    
+    /* Initially hidden */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* A class to make the modal visible */
+.modal-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    /* We can reuse our details-container style for consistency */
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    text-align: left;
+    padding: 40px;
+    background: rgba(20, 20, 20, 0.5); /* Darker glass for the modal */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    position: relative;
+    
+    /* Entrance animation for the modal box */
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+
+.modal-overlay.visible .modal-content {
+    transform: scale(1);
+}
+
+/* A close button for the modal */
+.modal-close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5em;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+}
+
+.modal-close-button:hover {
+    opacity: 1;
+    transform: rotate(90deg);
+}
+
+/* ADD THIS TO THE VERY END of style.css */
+
+/* --- Cinematic Letterbox Reveal --- */
+.letterbox {
+    position: fixed;
+    width: 100%;
+    height: 50vh; /* Each bar takes up half the screen height */
+    background-color: #000;
+    z-index: 9999; /* Highest z-index to be on top of everything */
+    transition: transform 1.2s cubic-bezier(0.86, 0, 0.07, 1); /* A smooth, professional ease */
+}
+
+.letterbox.top {
+    top: 0;
+}
+
+.letterbox.bottom {
+    bottom: 0;
+}
+
+/* This class will be added by JavaScript to trigger the animation */
+body.revealed .letterbox.top {
+    transform: translateY(-100%);
+}
+
+body.revealed .letterbox.bottom {
+    transform: translateY(100%);
+}
+
+/* ADD THIS TO THE VERY END of style.css */
+
+/* --- Discovery Hub Tab Styling --- */
+.tabs {
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+    margin-bottom: 30px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 15px 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px; /* Align with the container's bottom border */
+}
+
+.tab-button:hover {
+    color: #fff;
+}
+
+.tab-button.active {
+    color: #00ffff;
+    border-bottom-color: #00ffff;
+}
+
+.tab-content {
+    display: none; /* Hide all tab panels by default */
+}
+
+.tab-content.active {
+    display: block; /* Show only the active tab panel */
+}
+
+/* Style the new genre dropdown */
+#genre-recommendation-form {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+#genre-select {
+    font-family: 'Orbitron', sans-serif;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #00ffff;
+    font-size: 1em;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+#genre-select option {
+    background-color: #333;
+    color: #fff;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God-Level Movie Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+</head>
+<body>
+    <div class="letterbox top"></div>
+    <div class="letterbox bottom"></div>
+    <div id="vanta-bg"></div>
+
+    <div class="container fade-in-container">
+        <header>
+            <h1>God-Level Movie Recommender</h1>
+            <p>Enter a movie you love, or discover something new.</p>
+        </header>
+        
+        <main class="glass-container" data-tilt>
+            <!-- --- NEW: Tabbed Interface for Discovery Hub --- -->
+            <div class="tabs">
+                <button class="tab-button active" data-tab="tab-movie">By Movie</button>
+                <button class="tab-button" data-tab="tab-genre">By Genre</button>
+            </div>
+
+            <!-- --- Panel 1: By Movie (Existing Search) --- -->
+            <div id="tab-movie" class="tab-content active">
+                <form id="recommendation-form">
+                    <input list="movie-titles" id="movie_title_input" name="movie_title" placeholder="Type a movie title..." required autocomplete="off">
+                    <datalist id="movie-titles">
+                        {% for movie in movie_titles %}
+                            <option value="{{ movie }}">
+                        {% endfor %}
+                    </datalist>
+                    <button type="submit">Recommend</button>
+                </form>
+            </div>
+
+            <!-- --- Panel 2: By Genre (New Search) --- -->
+            <div id="tab-genre" class="tab-content">
+                <form id="genre-recommendation-form">
+                    <select name="genre" id="genre-select" required>
+                        <option value="" disabled selected>Select a genre...</option>
+                        {% for genre in all_genres %}
+                            <option value="{{ genre }}">{{ genre }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Get Top Movies</button>
+                </form>
+            </div>
+        </main>
+        
+        <div id="recommendation-output" class="results-container"></div>
+    </div>
+
+    <div id="movie-modal" class="modal-overlay">
+        <div class="modal-content"></div>
+    </div>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
